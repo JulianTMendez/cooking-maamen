@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking Maamen — Official Game Sprite & Asset Showcase</title>
+  <style>
+    :root {
+      --bg: #fff8ef;
+      --surface: #ffffff;
+      --ink: #2b1a14;
+      --muted: #7a5b4b;
+      --accent: #d93829;
+      --gold: #e6a817;
+      --leaf: #2a8a44;
+      --border: #ecd9c4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #fff1d6 0%, #ffe1c6 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    header img.hero-logo {
+      max-width: 360px;
+      width: 100%;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 6px 14px rgba(120, 40, 10, 0.16));
+    }
+    header h1 {
+      margin: 12px 0 6px;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    header p {
+      margin: 0 auto 16px;
+      max-width: 720px;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    nav a {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    .stat span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .section {
+      margin-bottom: 44px;
+    }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      border-left: 5px solid var(--leaf);
+      padding-left: 12px;
+    }
+    .section-head p {
+      margin: 0 0 18px 17px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .grid.dishes {
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    }
+    .grid.wide {
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    }
+    .card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(80, 40, 10, 0.05);
+    }
+    .thumb {
+      background: repeating-conic-gradient(#faf3ea 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      flex: 1;
+    }
+    .thumb img {
+      max-width: 100%;
+      max-height: 280px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+    figcaption {
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: #fffdf9;
+    }
+    .featured-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .featured-banner img {
+      max-width: 100%;
+      image-rendering: pixelated;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="hero-logo" src="./logo/cooking_maamen_logo.png" alt="Cooking Maamen Logo" />
+    <h1>Cooking Maamen — Game Sprite &amp; Asset Showcase</h1>
+    <p>Complete pixel-art asset library extracted directly from the Cooking Maamen game build: custom title logo, Indian Uncle character sprites, Kerala &amp; Indian dishes, kitchen utensils, UI elements, minigame sprites, and kitchen backgrounds.</p>
+    <nav>
+      <a href="#logo">Logo &amp; Emblem</a>
+      <a href="#character">Cooking Maamen Character</a>
+      <a href="#dishes">Custom Kerala &amp; Indian Dishes</a>
+      <a href="#ui">UI &amp; Kitchen HUD</a>
+      <a href="#utensils">Kitchen Utensils</a>
+      <a href="#backgrounds">Backgrounds</a>
+      <a href="#minigames">Minigame &amp; Ingredient Sheets</a>
+    </nav>
+  </header>
+  <main>
+    <div class="stats">
+      <div class="stat"><strong>20</strong><span>Character Poses &amp; Expressions</span></div>
+      <div class="stat"><strong>18</strong><span>Custom Indian / Kerala Dish Icons</span></div>
+      <div class="stat"><strong>80</strong><span>Total In-Game Menu Dish Icons</span></div>
+      <div class="stat"><strong>8</strong><span>Kitchen Utensil Sprite Sheets</span></div>
+      <div class="stat"><strong>58</strong><span>Minigame &amp; Ingredient Sheets</span></div>
+      <div class="stat"><strong>8</strong><span>Kitchen &amp; Station Backgrounds</span></div>
+    </div>
+
+    
+    <section id="logo" class="section">
+      <div class="section-head">
+        <h2>Logo & Branding</h2>
+        <p>Hand-crafted 16-color 4bpp pixel-art logo with Cooking Maamen chef badge.</p>
+      </div>
+      <div class="grid ">
+      <figure class="card ">
+        <div class="thumb"><img src="./logo/cooking_maamen_logo.png" alt="Cooking Maamen Title Logo (4x HD)" loading="lazy" /></div>
+        <figcaption>Cooking Maamen Title Logo (4x HD)</figcaption>
+      </figure>
+
+      <figure class="card ">
+        <div class="thumb"><img src="./logo/cooking_maamen_logo_native.png" alt="Cooking Maamen Title Logo (256x192 Native)" loading="lazy" /></div>
+        <figcaption>Cooking Maamen Title Logo (256x192 Native)</figcaption>
+      </figure>
+
+      <figure class="card ">
+        <div class="thumb"><img src="./logo/maamen_chef_emblem.png" alt="Cooking Maamen Chef Emblem" loading="lazy" /></div>
+        <figcaption>Cooking Maamen Chef Emblem</figcaption>
+      </figure></div>
+    </section>
+
+    <section id="character" class="section">
+      <div class="section-head">
+        <h2>Cooking Maamen — Character Sprites</h2>
+        <p>Indian Uncle ("Maamen") in a sky-blue cotton shirt and Kerala Kasavu gold-bordered shawl, with standing, happy, cheering, fiery, and blinking animation sprites.</p>
+      </div>
+      <div class="featured-banner">
+        <img src="./character/maamen_character_sheet.png" alt="Cooking Maamen Character Sprite Sheet" />
+      </div>
+      <div class="grid">
+        <figure class="card"><div class="thumb"><img src="./character/maamen_standing.png" alt="Cooking Maamen — Standing Kitchen Pose" loading="lazy" /></div><figcaption>Cooking Maamen — Standing Kitchen Pose</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_kitchen_scene.png" alt="Cooking Maamen — Kitchen Top Screen" loading="lazy" /></div><figcaption>Cooking Maamen — Kitchen Top Screen</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_happy_01.png" alt="Happy Reaction #1" loading="lazy" /></div><figcaption>Happy Reaction #1</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_happy_02.png" alt="Happy Reaction #2" loading="lazy" /></div><figcaption>Happy Reaction #2</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_celebrate_01.png" alt="Celebration Reaction #1" loading="lazy" /></div><figcaption>Celebration Reaction #1</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_celebrate_02.png" alt="Celebration Reaction #2" loading="lazy" /></div><figcaption>Celebration Reaction #2</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_01.png" alt="Expression Pose #1" loading="lazy" /></div><figcaption>Expression Pose #1</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_02.png" alt="Expression Pose #2" loading="lazy" /></div><figcaption>Expression Pose #2</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_03.png" alt="Expression Pose #3" loading="lazy" /></div><figcaption>Expression Pose #3</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_04.png" alt="Expression Pose #4" loading="lazy" /></div><figcaption>Expression Pose #4</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_05.png" alt="Expression Pose #5" loading="lazy" /></div><figcaption>Expression Pose #5</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_06.png" alt="Expression Pose #6" loading="lazy" /></div><figcaption>Expression Pose #6</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_07.png" alt="Expression Pose #7" loading="lazy" /></div><figcaption>Expression Pose #7</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_08.png" alt="Expression Pose #8" loading="lazy" /></div><figcaption>Expression Pose #8</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_09.png" alt="Expression Pose #9" loading="lazy" /></div><figcaption>Expression Pose #9</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_10.png" alt="Expression Pose #10" loading="lazy" /></div><figcaption>Expression Pose #10</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_expression_11.png" alt="Expression Pose #11" loading="lazy" /></div><figcaption>Expression Pose #11</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_blink_01.png" alt="Blinking Eyes Frame #1" loading="lazy" /></div><figcaption>Blinking Eyes Frame #1</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_blink_02.png" alt="Blinking Eyes Frame #2" loading="lazy" /></div><figcaption>Blinking Eyes Frame #2</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./character/maamen_blink_03.png" alt="Blinking Eyes Frame #3" loading="lazy" /></div><figcaption>Blinking Eyes Frame #3</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="dishes" class="section">
+      <div class="section-head">
+        <h2>Custom Kerala &amp; Indian Dishes</h2>
+        <p>Custom 32x32 4bpp pixel-art Indian &amp; Kerala dishes served on banana leaves, brass bowls, and stainless-steel katoris, plus the full 80-dish recipe icon atlas.</p>
+      </div>
+      <div class="featured-banner">
+        <img src="./dishes/indian_dishes_sheet.png" alt="Custom Indian and Kerala Dishes Sheet" />
+      </div>
+      <div class="grid dishes">
+        <figure class="card"><div class="thumb"><img src="./dishes/custom/kerala_beef_roast.png" alt="Kerala Beef Roast (Ularthiyathu)" loading="lazy" /></div><figcaption>Kerala Beef Roast (Ularthiyathu)</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/kerala_matta_rice.png" alt="Kerala Red Matta Rice" loading="lazy" /></div><figcaption>Kerala Red Matta Rice</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/chicken_65.png" alt="Crispy Chicken 65" loading="lazy" /></div><figcaption>Crispy Chicken 65</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/kerala_sambar.png" alt="Kerala Sambar" loading="lazy" /></div><figcaption>Kerala Sambar</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/seafood_bonda.png" alt="Golden Seafood Bonda" loading="lazy" /></div><figcaption>Golden Seafood Bonda</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/pork_cutlet.png" alt="Kerala Pork Cutlet" loading="lazy" /></div><figcaption>Kerala Pork Cutlet</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/beef_cutlet.png" alt="Spiced Beef Cutlet" loading="lazy" /></div><figcaption>Spiced Beef Cutlet</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/veg_uttapam.png" alt="South Indian Veg Uttapam" loading="lazy" /></div><figcaption>South Indian Veg Uttapam</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/masala_noodles.png" alt="Desi Masala Noodles" loading="lazy" /></div><figcaption>Desi Masala Noodles</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/masala_maggi.png" alt="Masala Maggi" loading="lazy" /></div><figcaption>Masala Maggi</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/aloo_chaat.png" alt="Aloo Chaat" loading="lazy" /></div><figcaption>Aloo Chaat</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/kozhukatta.png" alt="Steamed Kozhukatta" loading="lazy" /></div><figcaption>Steamed Kozhukatta</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/ayala_fish_fry.png" alt="Kerala Ayala Fish Fry" loading="lazy" /></div><figcaption>Kerala Ayala Fish Fry</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/chicken_biryani.png" alt="Chicken Biryani" loading="lazy" /></div><figcaption>Chicken Biryani</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/prawn_biryani.png" alt="Prawn Fried Rice / Biryani" loading="lazy" /></div><figcaption>Prawn Fried Rice / Biryani</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/bombay_toast.png" alt="Bombay Masala Toast" loading="lazy" /></div><figcaption>Bombay Masala Toast</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/tandoori_pizza.png" alt="Tandoori Paneer Pizza" loading="lazy" /></div><figcaption>Tandoori Paneer Pizza</figcaption></figure>
+<figure class="card"><div class="thumb"><img src="./dishes/custom/kerala_appam.png" alt="Kerala Appam & Curry" loading="lazy" /></div><figcaption>Kerala Appam & Curry</figcaption></figure>
+      </div>
+      <div class="featured-banner" style="margin-top:20px;">
+        <p style="margin:0 0 10px;font-weight:600;color:#7a5b4b;">Complete In-Game Menu Dish Atlas (80 icons)</p>
+        <img src="./dishes/all_menu_dishes_sheet.png" alt="All Menu Dish Icons" />
+      </div>
+    </section>
+
+    
+    <section id="ui" class="section">
+      <div class="section-head">
+        <h2>UI Buttons, Medals & Kitchen HUD</h2>
+        <p>Main menu buttons, score medals, timers, and kitchen HUD overlays.</p>
+      </div>
+      <div class="grid wide">
+      <figure class="card wide">
+        <div class="thumb"><img src="./ui/main_menu_buttons_sheet.png" alt="Main Menu Buttons & Icons (11 sprites)" loading="lazy" /></div>
+        <figcaption>Main Menu Buttons & Icons (11 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./ui/title_ui_sheet.png" alt="Title Screen UI Elements (38 sprites)" loading="lazy" /></div>
+        <figcaption>Title Screen UI Elements (38 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./ui/kitchen_hud_sheet.png" alt="Kitchen HUD, Medals & Timers (52 sprites)" loading="lazy" /></div>
+        <figcaption>Kitchen HUD, Medals & Timers (52 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./ui/menu_navigation_sheet.png" alt="Recipe Menu Navigation UI (76 sprites)" loading="lazy" /></div>
+        <figcaption>Recipe Menu Navigation UI (76 sprites)</figcaption>
+      </figure></div>
+    </section>
+    
+    <section id="utensils" class="section">
+      <div class="section-head">
+        <h2>Kitchen Utensils & Cooking Tools</h2>
+        <p>Knives, pans, pots, ladles, whisks, burners, flames, and cooking effects.</p>
+      </div>
+      <div class="grid wide">
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/knives_and_cutters_sheet.png" alt="Knives, Choppers & Peeling Tools (26 sprites)" loading="lazy" /></div>
+        <figcaption>Knives, Choppers & Peeling Tools (26 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/pans_and_spoons_sheet.png" alt="Frying Pans, Spatulas & Spoons (3 sprites)" loading="lazy" /></div>
+        <figcaption>Frying Pans, Spatulas & Spoons (3 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/pots_and_ladles_sheet.png" alt="Cooking Pots, Lids & Ladles (6 sprites)" loading="lazy" /></div>
+        <figcaption>Cooking Pots, Lids & Ladles (6 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/whisks_and_tools_sheet.png" alt="Whisks, Graters & Prep Utensils (1 sprites)" loading="lazy" /></div>
+        <figcaption>Whisks, Graters & Prep Utensils (1 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/stove_and_flames_sheet.png" alt="Gas Burners, Flames & Steam (29 sprites)" loading="lazy" /></div>
+        <figcaption>Gas Burners, Flames & Steam (29 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/heat_controls_sheet.png" alt="Stove Dials & Sizzle Effects (6 sprites)" loading="lazy" /></div>
+        <figcaption>Stove Dials & Sizzle Effects (6 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/boiling_effects_sheet.png" alt="Boiling Bubbles & Cooking FX (3 sprites)" loading="lazy" /></div>
+        <figcaption>Boiling Bubbles & Cooking FX (3 sprites)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./kitchen_utensils/serving_tools_sheet.png" alt="Plating & Serving Utensils (8 sprites)" loading="lazy" /></div>
+        <figcaption>Plating & Serving Utensils (8 sprites)</figcaption>
+      </figure></div>
+    </section>
+    
+    <section id="backgrounds" class="section">
+      <div class="section-head">
+        <h2>Kitchen & Station Backgrounds</h2>
+        <p>Title backdrop, gingham kitchen screens, recipe shelf, cutting board, stove, and frying stations.</p>
+      </div>
+      <div class="grid wide">
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/title_screen_scene.png" alt="Title Screen — Cabinets & Cooking Maamen Logo" loading="lazy" /></div>
+        <figcaption>Title Screen — Cabinets & Cooking Maamen Logo</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/title_stove_counter.png" alt="Title Screen — Kitchen Stove Counter" loading="lazy" /></div>
+        <figcaption>Title Screen — Kitchen Stove Counter</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/kitchen_gingham.png" alt="Kitchen Top-Screen Gingham Backdrop" loading="lazy" /></div>
+        <figcaption>Kitchen Top-Screen Gingham Backdrop</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/recipe_shelf.png" alt="Recipe Selection Shelf Background" loading="lazy" /></div>
+        <figcaption>Recipe Selection Shelf Background</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/cutting_board_station.png" alt="Chopping & Cutting Board Station" loading="lazy" /></div>
+        <figcaption>Chopping & Cutting Board Station</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/gas_stove_station.png" alt="Gas Stove Burner Cooking Station" loading="lazy" /></div>
+        <figcaption>Gas Stove Burner Cooking Station</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/frying_counter_station.png" alt="Pan-Frying & Saute Station" loading="lazy" /></div>
+        <figcaption>Pan-Frying & Saute Station</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./backgrounds/mixing_counter_station.png" alt="Mixing & Plating Kitchen Counter" loading="lazy" /></div>
+        <figcaption>Mixing & Plating Kitchen Counter</figcaption>
+      </figure></div>
+    </section>
+    
+    <section id="minigames" class="section">
+      <div class="section-head">
+        <h2>Minigame & Ingredient Sprite Sheets</h2>
+        <p>All cooking minigame ingredients, chopping/stirring/frying animations, and interactive objects.</p>
+      </div>
+      <div class="grid wide">
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg000_sprites.png" alt="MG000 — Cooking & Ingredient Sprites (36)" loading="lazy" /></div>
+        <figcaption>MG000 — Cooking & Ingredient Sprites (36)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg001_sprites.png" alt="MG001 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG001 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg002_sprites.png" alt="MG002 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG002 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg003_sprites.png" alt="MG003 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG003 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg004_sprites.png" alt="MG004 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG004 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg005_sprites.png" alt="MG005 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG005 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg006_sprites.png" alt="MG006 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG006 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg007_sprites.png" alt="MG007 — Cooking & Ingredient Sprites (15)" loading="lazy" /></div>
+        <figcaption>MG007 — Cooking & Ingredient Sprites (15)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg008_sprites.png" alt="MG008 — Cooking & Ingredient Sprites (1)" loading="lazy" /></div>
+        <figcaption>MG008 — Cooking & Ingredient Sprites (1)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg009_sprites.png" alt="MG009 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG009 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg010_sprites.png" alt="MG010 — Cooking & Ingredient Sprites (38)" loading="lazy" /></div>
+        <figcaption>MG010 — Cooking & Ingredient Sprites (38)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg012_sprites.png" alt="MG012 — Cooking & Ingredient Sprites (22)" loading="lazy" /></div>
+        <figcaption>MG012 — Cooking & Ingredient Sprites (22)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg013_sprites.png" alt="MG013 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG013 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg014_sprites.png" alt="MG014 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG014 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg015_sprites.png" alt="MG015 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG015 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg016_sprites.png" alt="MG016 — Cooking & Ingredient Sprites (27)" loading="lazy" /></div>
+        <figcaption>MG016 — Cooking & Ingredient Sprites (27)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg018_sprites.png" alt="MG018 — Cooking & Ingredient Sprites (6)" loading="lazy" /></div>
+        <figcaption>MG018 — Cooking & Ingredient Sprites (6)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg019_sprites.png" alt="MG019 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG019 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg020_sprites.png" alt="MG020 — Cooking & Ingredient Sprites (11)" loading="lazy" /></div>
+        <figcaption>MG020 — Cooking & Ingredient Sprites (11)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg021_sprites.png" alt="MG021 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG021 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg022_sprites.png" alt="MG022 — Cooking & Ingredient Sprites (8)" loading="lazy" /></div>
+        <figcaption>MG022 — Cooking & Ingredient Sprites (8)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg023_sprites.png" alt="MG023 — Cooking & Ingredient Sprites (17)" loading="lazy" /></div>
+        <figcaption>MG023 — Cooking & Ingredient Sprites (17)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg024_sprites.png" alt="MG024 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG024 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg025_sprites.png" alt="MG025 — Cooking & Ingredient Sprites (29)" loading="lazy" /></div>
+        <figcaption>MG025 — Cooking & Ingredient Sprites (29)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg026_sprites.png" alt="MG026 — Cooking & Ingredient Sprites (19)" loading="lazy" /></div>
+        <figcaption>MG026 — Cooking & Ingredient Sprites (19)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg027_sprites.png" alt="MG027 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG027 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg028_sprites.png" alt="MG028 — Cooking & Ingredient Sprites (27)" loading="lazy" /></div>
+        <figcaption>MG028 — Cooking & Ingredient Sprites (27)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg029_sprites.png" alt="MG029 — Cooking & Ingredient Sprites (8)" loading="lazy" /></div>
+        <figcaption>MG029 — Cooking & Ingredient Sprites (8)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg030_sprites.png" alt="MG030 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG030 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg031_sprites.png" alt="MG031 — Cooking & Ingredient Sprites (24)" loading="lazy" /></div>
+        <figcaption>MG031 — Cooking & Ingredient Sprites (24)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg032_sprites.png" alt="MG032 — Cooking & Ingredient Sprites (14)" loading="lazy" /></div>
+        <figcaption>MG032 — Cooking & Ingredient Sprites (14)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg033_sprites.png" alt="MG033 — Cooking & Ingredient Sprites (41)" loading="lazy" /></div>
+        <figcaption>MG033 — Cooking & Ingredient Sprites (41)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg034_sprites.png" alt="MG034 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG034 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg035_sprites.png" alt="MG035 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG035 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg036_sprites.png" alt="MG036 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG036 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg037_sprites.png" alt="MG037 — Cooking & Ingredient Sprites (20)" loading="lazy" /></div>
+        <figcaption>MG037 — Cooking & Ingredient Sprites (20)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg038_sprites.png" alt="MG038 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG038 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg039_sprites.png" alt="MG039 — Cooking & Ingredient Sprites (39)" loading="lazy" /></div>
+        <figcaption>MG039 — Cooking & Ingredient Sprites (39)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg040_sprites.png" alt="MG040 — Cooking & Ingredient Sprites (34)" loading="lazy" /></div>
+        <figcaption>MG040 — Cooking & Ingredient Sprites (34)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg041_sprites.png" alt="MG041 — Cooking & Ingredient Sprites (15)" loading="lazy" /></div>
+        <figcaption>MG041 — Cooking & Ingredient Sprites (15)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg042_sprites.png" alt="MG042 — Cooking & Ingredient Sprites (26)" loading="lazy" /></div>
+        <figcaption>MG042 — Cooking & Ingredient Sprites (26)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg043_sprites.png" alt="MG043 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG043 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg045_sprites.png" alt="MG045 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG045 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg046_sprites.png" alt="MG046 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG046 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg047_sprites.png" alt="MG047 — Cooking & Ingredient Sprites (21)" loading="lazy" /></div>
+        <figcaption>MG047 — Cooking & Ingredient Sprites (21)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg048_sprites.png" alt="MG048 — Cooking & Ingredient Sprites (9)" loading="lazy" /></div>
+        <figcaption>MG048 — Cooking & Ingredient Sprites (9)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg049_sprites.png" alt="MG049 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG049 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg052_sprites.png" alt="MG052 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG052 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg053_sprites.png" alt="MG053 — Cooking & Ingredient Sprites (7)" loading="lazy" /></div>
+        <figcaption>MG053 — Cooking & Ingredient Sprites (7)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg054_sprites.png" alt="MG054 — Cooking & Ingredient Sprites (6)" loading="lazy" /></div>
+        <figcaption>MG054 — Cooking & Ingredient Sprites (6)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg057_sprites.png" alt="MG057 — Cooking & Ingredient Sprites (48)" loading="lazy" /></div>
+        <figcaption>MG057 — Cooking & Ingredient Sprites (48)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg059_sprites.png" alt="MG059 — Cooking & Ingredient Sprites (29)" loading="lazy" /></div>
+        <figcaption>MG059 — Cooking & Ingredient Sprites (29)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg060_sprites.png" alt="MG060 — Cooking & Ingredient Sprites (41)" loading="lazy" /></div>
+        <figcaption>MG060 — Cooking & Ingredient Sprites (41)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg061_sprites.png" alt="MG061 — Cooking & Ingredient Sprites (33)" loading="lazy" /></div>
+        <figcaption>MG061 — Cooking & Ingredient Sprites (33)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg062_sprites.png" alt="MG062 — Cooking & Ingredient Sprites (36)" loading="lazy" /></div>
+        <figcaption>MG062 — Cooking & Ingredient Sprites (36)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg065_sprites.png" alt="MG065 — Cooking & Ingredient Sprites (25)" loading="lazy" /></div>
+        <figcaption>MG065 — Cooking & Ingredient Sprites (25)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg069_sprites.png" alt="MG069 — Cooking & Ingredient Sprites (47)" loading="lazy" /></div>
+        <figcaption>MG069 — Cooking & Ingredient Sprites (47)</figcaption>
+      </figure>
+
+      <figure class="card wide">
+        <div class="thumb"><img src="./minigames/mg_mess000_sprites.png" alt="MG_mess000 — Cooking & Ingredient Sprites (14)" loading="lazy" /></div>
+        <figcaption>MG_mess000 — Cooking & Ingredient Sprites (14)</figcaption>
+      </figure></div>
+    </section>
+  </main>
+  <footer>
+    Cooking Maamen — Hackathon Asset Portfolio &bull; All sprites rendered pixel-perfectly directly from the game build.
+  </footer>
+</body>
+</html>

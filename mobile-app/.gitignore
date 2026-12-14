@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/rom/*.nds
+public/emulatorjs/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk

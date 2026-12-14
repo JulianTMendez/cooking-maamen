@@ -1,0 +1,129 @@
+:root {
+  --gingham-base: #fff7f9;
+  --gingham-pink: rgba(255, 164, 189, 0.52);
+  --gingham-solid: #ffbfd0;
+  --spice-cocoa: #53211a;
+  --kasavu-cream: #fff9eb;
+  --kasavu-gold: #e5a93c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--gingham-base);
+  color: var(--spice-cocoa);
+  font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Seamless edge-to-edge pink-and-cream gingham tablecloth — zero black gap */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--gingham-base);
+  background-image:
+    linear-gradient(90deg, var(--gingham-pink) 50%, transparent 50%),
+    linear-gradient(var(--gingham-pink) 50%, transparent 50%);
+  background-size: 26px 26px;
+}
+
+/* Full-screen DS stage */
+.game-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Exact 2:3 aspect-ratio DS viewport so EmulatorJS renders zero internal black bars */
+.ds-frame {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 2 / 3));
+  height: min(100cqh, calc(100cqw * 3 / 2));
+  background: var(--gingham-solid);
+  overflow: hidden;
+}
+
+@media (min-aspect-ratio: 2 / 3) {
+  .ds-frame {
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(83, 33, 26, 0.16);
+  }
+}
+
+#game {
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--gingham-solid) !important;
+  touch-action: none;
+}
+
+#game .ejs_parent,
+#game .ejs_game,
+#game canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--gingham-solid) !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Hide EmulatorJS built-in chrome & virtual gamepad */
+#game .ejs_virtualGamepad_parent,
+#game .ejs_virtualGamepad_open,
+#game .ejs_menu_bar,
+#game .ejs_ad_iframe,
+#game .ejs_context_menu {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Toast notification */
+.toast {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--spice-cocoa);
+  border: 2px solid var(--kasavu-gold);
+  color: var(--kasavu-cream);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 40;
+  white-space: nowrap;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

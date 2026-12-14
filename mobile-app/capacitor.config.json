@@ -1,0 +1,14 @@
+{
+  "appId": "com.cookingmaamen.mobile",
+  "appName": "Cooking Maamen",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#fff6f8",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
